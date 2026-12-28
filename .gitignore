@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+dist/
+/ml/data/
+web/public/vendor/
+web/public/licences.txt
+*.npz
+!assets/hand/hand.npz
+*.npy
+*.pt
+.env*
+.vercel/
+test-results/

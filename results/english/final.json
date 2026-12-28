@@ -1,0 +1,204 @@
+{
+ "baselines": {
+  "nearest neighbour": {
+   "photos": 6000,
+   "hand_found": 0.988,
+   "accuracy": 0.7447,
+   "accuracy_when_found": 0.7537,
+   "top3": 0.8397,
+   "macro_f1": 0.7339
+  },
+  "logistic regression": {
+   "photos": 6000,
+   "hand_found": 0.988,
+   "accuracy": 0.7223,
+   "accuracy_when_found": 0.7311,
+   "top3": 0.931,
+   "macro_f1": 0.688
+  }
+ },
+ "networks": {
+  "points": {
+   "hand_found": {
+    "mean": 0.988,
+    "sd": 0.0
+   },
+   "accuracy": {
+    "mean": 0.852,
+    "sd": 0.025
+   },
+   "accuracy_when_found": {
+    "mean": 0.8624,
+    "sd": 0.0253
+   },
+   "top3": {
+    "mean": 0.9442,
+    "sd": 0.0037
+   },
+   "macro_f1": {
+    "mean": 0.8466,
+    "sd": 0.0258
+   }
+  }
+ },
+ "per_letter": {
+  "A": {
+   "photos": 250,
+   "accuracy": 1.0
+  },
+  "B": {
+   "photos": 250,
+   "accuracy": 0.996
+  },
+  "C": {
+   "photos": 250,
+   "accuracy": 0.98
+  },
+  "D": {
+   "photos": 250,
+   "accuracy": 0.32
+  },
+  "E": {
+   "photos": 250,
+   "accuracy": 1.0
+  },
+  "F": {
+   "photos": 250,
+   "accuracy": 1.0
+  },
+  "G": {
+   "photos": 250,
+   "accuracy": 0.652
+  },
+  "H": {
+   "photos": 250,
+   "accuracy": 0.996
+  },
+  "I": {
+   "photos": 250,
+   "accuracy": 1.0
+  },
+  "K": {
+   "photos": 250,
+   "accuracy": 1.0
+  },
+  "L": {
+   "photos": 250,
+   "accuracy": 1.0
+  },
+  "M": {
+   "photos": 250,
+   "accuracy": 0.228
+  },
+  "N": {
+   "photos": 250,
+   "accuracy": 1.0
+  },
+  "O": {
+   "photos": 250,
+   "accuracy": 0.736
+  },
+  "P": {
+   "photos": 250,
+   "accuracy": 0.924
+  },
+  "Q": {
+   "photos": 250,
+   "accuracy": 0.996
+  },
+  "R": {
+   "photos": 250,
+   "accuracy": 0.988
+  },
+  "S": {
+   "photos": 250,
+   "accuracy": 0.748
+  },
+  "T": {
+   "photos": 250,
+   "accuracy": 0.748
+  },
+  "U": {
+   "photos": 250,
+   "accuracy": 0.828
+  },
+  "V": {
+   "photos": 250,
+   "accuracy": 1.0
+  },
+  "W": {
+   "photos": 250,
+   "accuracy": 1.0
+  },
+  "X": {
+   "photos": 250,
+   "accuracy": 0.032
+  },
+  "Y": {
+   "photos": 250,
+   "accuracy": 1.0
+  }
+ },
+ "most_confused": [
+  {
+   "sign": "X",
+   "seen_as": "D",
+   "times": 242
+  },
+  {
+   "sign": "D",
+   "seen_as": "X",
+   "times": 170
+  },
+  {
+   "sign": "M",
+   "seen_as": "S",
+   "times": 126
+  },
+  {
+   "sign": "G",
+   "seen_as": "Q",
+   "times": 87
+  },
+  {
+   "sign": "S",
+   "seen_as": "E",
+   "times": 63
+  },
+  {
+   "sign": "T",
+   "seen_as": "X",
+   "times": 54
+  },
+  {
+   "sign": "U",
+   "seen_as": "R",
+   "times": 43
+  },
+  {
+   "sign": "M",
+   "seen_as": "N",
+   "times": 40
+  },
+  {
+   "sign": "M",
+   "seen_as": "E",
+   "times": 27
+  },
+  {
+   "sign": "T",
+   "seen_as": "S",
+   "times": 9
+  },
+  {
+   "sign": "P",
+   "seen_as": "T",
+   "times": 8
+  },
+  {
+   "sign": "P",
+   "seen_as": "O",
+   "times": 7
+  }
+ ]
+}

@@ -1,0 +1,355 @@
+{
+ "chosen_before_this_test": "points",
+ "baselines": {
+  "nearest neighbour": {
+   "photos": 7653,
+   "hand_found": 0.9604,
+   "accuracy": 0.8227,
+   "accuracy_when_found": 0.8566,
+   "top3": 0.899,
+   "macro_f1": 0.8253
+  },
+  "logistic regression": {
+   "photos": 7653,
+   "hand_found": 0.9604,
+   "accuracy": 0.8723,
+   "accuracy_when_found": 0.9083,
+   "top3": 0.9199,
+   "macro_f1": 0.8723
+  }
+ },
+ "networks": {
+  "points": {
+   "hand_found": {
+    "mean": 0.9604,
+    "sd": 0.0
+   },
+   "accuracy": {
+    "mean": 0.8875,
+    "sd": 0.0023
+   },
+   "accuracy_when_found": {
+    "mean": 0.9241,
+    "sd": 0.0024
+   },
+   "top3": {
+    "mean": 0.9321,
+    "sd": 0.0086
+   },
+   "macro_f1": {
+    "mean": 0.8938,
+    "sd": 0.0022
+   },
+   "runs": [
+    {
+     "photos": 7653,
+     "hand_found": 0.9604,
+     "accuracy": 0.89,
+     "accuracy_when_found": 0.9267,
+     "top3": 0.9285,
+     "macro_f1": 0.8963
+    },
+    {
+     "photos": 7653,
+     "hand_found": 0.9604,
+     "accuracy": 0.8854,
+     "accuracy_when_found": 0.9219,
+     "top3": 0.9419,
+     "macro_f1": 0.8925
+    },
+    {
+     "photos": 7653,
+     "hand_found": 0.9604,
+     "accuracy": 0.8872,
+     "accuracy_when_found": 0.9238,
+     "top3": 0.9259,
+     "macro_f1": 0.8926
+    }
+   ]
+  },
+  "photo": {
+   "hand_found": {
+    "mean": 0.9604,
+    "sd": 0.0
+   },
+   "accuracy": {
+    "mean": 0.8696,
+    "sd": 0.0069
+   },
+   "accuracy_when_found": {
+    "mean": 0.9055,
+    "sd": 0.0072
+   },
+   "top3": {
+    "mean": 0.9429,
+    "sd": 0.0025
+   },
+   "macro_f1": {
+    "mean": 0.8785,
+    "sd": 0.0079
+   },
+   "runs": [
+    {
+     "photos": 7653,
+     "hand_found": 0.9604,
+     "accuracy": 0.8678,
+     "accuracy_when_found": 0.9035,
+     "top3": 0.9422,
+     "macro_f1": 0.8753
+    },
+    {
+     "photos": 7653,
+     "hand_found": 0.9604,
+     "accuracy": 0.8773,
+     "accuracy_when_found": 0.9135,
+     "top3": 0.9456,
+     "macro_f1": 0.8875
+    },
+    {
+     "photos": 7653,
+     "hand_found": 0.9604,
+     "accuracy": 0.8638,
+     "accuracy_when_found": 0.8995,
+     "top3": 0.9408,
+     "macro_f1": 0.8726
+    }
+   ]
+  },
+  "joint": {
+   "hand_found": {
+    "mean": 0.9604,
+    "sd": 0.0
+   },
+   "accuracy": {
+    "mean": 0.8941,
+    "sd": 0.0092
+   },
+   "accuracy_when_found": {
+    "mean": 0.931,
+    "sd": 0.0096
+   },
+   "top3": {
+    "mean": 0.9491,
+    "sd": 0.0046
+   },
+   "macro_f1": {
+    "mean": 0.9043,
+    "sd": 0.0116
+   },
+   "runs": [
+    {
+     "photos": 7653,
+     "hand_found": 0.9604,
+     "accuracy": 0.9033,
+     "accuracy_when_found": 0.9405,
+     "top3": 0.9522,
+     "macro_f1": 0.9152
+    },
+    {
+     "photos": 7653,
+     "hand_found": 0.9604,
+     "accuracy": 0.8942,
+     "accuracy_when_found": 0.931,
+     "top3": 0.9513,
+     "macro_f1": 0.9057
+    },
+    {
+     "photos": 7653,
+     "hand_found": 0.9604,
+     "accuracy": 0.8849,
+     "accuracy_when_found": 0.9214,
+     "top3": 0.9439,
+     "macro_f1": 0.8921
+    }
+   ]
+  }
+ },
+ "per_letter": {
+  "ain": {
+   "photos": 240,
+   "accuracy": 0.9333
+  },
+  "al": {
+   "photos": 269,
+   "accuracy": 0.9926
+  },
+  "aleff": {
+   "photos": 280,
+   "accuracy": 0.9571
+  },
+  "bb": {
+   "photos": 299,
+   "accuracy": 0.9298
+  },
+  "dal": {
+   "photos": 229,
+   "accuracy": 0.8384
+  },
+  "dha": {
+   "photos": 227,
+   "accuracy": 0.7665
+  },
+  "dhad": {
+   "photos": 259,
+   "accuracy": 0.9923
+  },
+  "fa": {
+   "photos": 251,
+   "accuracy": 0.9402
+  },
+  "gaaf": {
+   "photos": 214,
+   "accuracy": 0.9159
+  },
+  "ghain": {
+   "photos": 225,
+   "accuracy": 0.9467
+  },
+  "ha": {
+   "photos": 252,
+   "accuracy": 0.9087
+  },
+  "haa": {
+   "photos": 241,
+   "accuracy": 0.7676
+  },
+  "jeem": {
+   "photos": 206,
+   "accuracy": 0.8835
+  },
+  "kaaf": {
+   "photos": 255,
+   "accuracy": 0.9843
+  },
+  "khaa": {
+   "photos": 243,
+   "accuracy": 0.8313
+  },
+  "la": {
+   "photos": 259,
+   "accuracy": 0.9653
+  },
+  "laam": {
+   "photos": 254,
+   "accuracy": 0.9724
+  },
+  "meem": {
+   "photos": 246,
+   "accuracy": 0.9431
+  },
+  "nun": {
+   "photos": 228,
+   "accuracy": 0.8816
+  },
+  "ra": {
+   "photos": 219,
+   "accuracy": 0.7991
+  },
+  "saad": {
+   "photos": 262,
+   "accuracy": 0.7786
+  },
+  "seen": {
+   "photos": 258,
+   "accuracy": 0.9922
+  },
+  "sheen": {
+   "photos": 269,
+   "accuracy": 0.9888
+  },
+  "ta": {
+   "photos": 303,
+   "accuracy": 0.9439
+  },
+  "taa": {
+   "photos": 220,
+   "accuracy": 0.8864
+  },
+  "thaa": {
+   "photos": 297,
+   "accuracy": 0.9428
+  },
+  "thal": {
+   "photos": 196,
+   "accuracy": 0.9082
+  },
+  "toot": {
+   "photos": 252,
+   "accuracy": 0.9286
+  },
+  "waw": {
+   "photos": 241,
+   "accuracy": 0.0871
+  },
+  "yaa": {
+   "photos": 267,
+   "accuracy": 0.9813
+  },
+  "zay": {
+   "photos": 192,
+   "accuracy": 0.8854
+  }
+ },
+ "most_confused": [
+  {
+   "sign": "waw",
+   "seen_as": "fa",
+   "times": 102
+  },
+  {
+   "sign": "waw",
+   "seen_as": "aleff",
+   "times": 88
+  },
+  {
+   "sign": "saad",
+   "seen_as": "dhad",
+   "times": 53
+  },
+  {
+   "sign": "ra",
+   "seen_as": "dal",
+   "times": 27
+  },
+  {
+   "sign": "dha",
+   "seen_as": "taa",
+   "times": 23
+  },
+  {
+   "sign": "dal",
+   "seen_as": "nun",
+   "times": 18
+  },
+  {
+   "sign": "haa",
+   "seen_as": "khaa",
+   "times": 13
+  },
+  {
+   "sign": "jeem",
+   "seen_as": "haa",
+   "times": 13
+  },
+  {
+   "sign": "khaa",
+   "seen_as": "haa",
+   "times": 11
+  },
+  {
+   "sign": "dha",
+   "seen_as": "ra",
+   "times": 10
+  },
+  {
+   "sign": "haa",
+   "seen_as": "jeem",
+   "times": 9
+  },
+  {
+   "sign": "zay",
+   "seen_as": "ta",
+   "times": 8
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+3D hand
+
+hand.npz is the right hand of the MakeHuman base mesh, with its default skeleton and weights.
+skin.png is part of the MakeHuman skin "middleage_caucasian_male".
+Both come from the MakeHuman project (makehumancommunity.org) and are released under CC0 1.0 Universal:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The files in web/public/hand are made from these two by tools/make_hand.py.

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Ishara: spell with your hand</title>
+    <meta name="description" content="Learn the Arabic sign alphabet, or the English one. See how to sign each letter and let your camera check it. The picture never leaves your device." />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-180.png" />
+    <link rel="canonical" href="https://ishara-signs.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ishara-signs.vercel.app/" />
+    <meta property="og:title" content="Ishara: spell with your hand" />
+    <meta property="og:description" content="Learn the Arabic sign alphabet letter by letter. Copy the 3D hand and your camera checks each sign, right on your device." />
+    <meta property="og:image" content="https://ishara-signs.vercel.app/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Ishara logo beside a 3D hand making a sign" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <a class="brand" href="#spell" aria-label="Ishara, start page"><svg class="logo" aria-hidden="true"><use href="#logo" /></svg><b>Ishara</b></a>
+      <nav aria-label="Main">
+        <i class="slide" aria-hidden="true"></i>
+        <a href="#spell"><svg><use href="#i-hand" /></svg>Practice</a>
+        <a href="#write"><svg><use href="#i-pen" /></svg>Write</a>
+        <a href="#letters"><svg><use href="#i-grid" /></svg>Letters</a>
+        <a href="#inside"><svg><use href="#i-net" /></svg>How it works</a>
+        <a href="#results"><svg><use href="#i-chart" /></svg>Results</a>
+      </nav>
+      <div class="tools" id="tools"></div>
+    </header>
+    <main id="main" tabindex="-1"></main>
+    <div id="toast" role="status"></div>
+    <noscript><p class="noscript">Ishara reads your hand inside the browser, so it needs JavaScript.</p></noscript>
+    <svg class="sprite" aria-hidden="true">
+      <symbol id="logo" viewBox="-2 0 64 64"><path class="logo-a" d="M26.6 11.9a3.6 3.6 0 1 1 7.2 0a3.6 3.6 0 1 1 -7.2 0ZM36.2 11.9a3.6 3.6 0 1 1 7.2 0a3.6 3.6 0 1 1 -7.2 0ZM31.4 3.59a3.6 3.6 0 1 1 7.2 0a3.6 3.6 0 1 1 -7.2 0Z" /><path class="logo-b" d="M12.62 47.76A0.01 0.01 0 0 1 12.61 47.75L6.99 40.83A4.08 4.08 0 0 1 7.59 35.09L7.62 35.07A4.08 4.08 0 0 1 13.36 35.66L14.53 37.11A2.6 2.6 0 0 0 19.14 35.27L18.45 26.4A4.08 4.08 0 0 1 22.51 22L22.58 22A4.08 4.08 0 0 1 26.64 25.71L27.78 38.06A1.48 1.48 0 0 0 29.25 39.4L29.42 39.4A1.48 1.48 0 0 0 30.9 37.92L30.9 23.08A4.08 4.08 0 0 1 34.98 19L35.02 19A4.08 4.08 0 0 1 39.1 23.08L39.1 37.92A1.48 1.48 0 0 0 40.58 39.4L40.75 39.4A1.48 1.48 0 0 0 42.22 38.06L43.36 25.71A4.08 4.08 0 0 1 47.42 22L47.47 22A4.08 4.08 0 0 1 51.54 26.41L49.94 45.99A0.01 0.01 0 0 1 49.93 46C49.11 54.5 46 53 46 60A2 2 0 0 1 44 62L25.2 62A2 2 0 0 1 23.2 60C23.2 56 16.39 52.42 12.61 47.76Z" /></symbol>
+      <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V5.500a1.500 1.500 0 0 1 3 0V11m0-1V4a1.500 1.500 0 0 1 3 0v7m0-.500V5.500a1.500 1.500 0 0 1 3 0V15a6 6 0 0 1-6 6c-2.600 0-4-1.200-5.200-3.300L3.600 14.200a1.500 1.500 0 0 1 2.500-1.600L8 15" /></symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4.500L16.500 4a2.100 2.100 0 0 1 3 0l.5.5a2.100 2.100 0 0 1 0 3L8.500 19zM14 6.500l3.500 3.500" /></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><path d="M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z" /></symbol>
+      <symbol id="i-net" viewBox="0 0 24 24"><path d="M6.500 6.500l4 4m3 0l4-4m-11 11l4-4m3 0l4 4" /><circle cx="5" cy="5" r="2" /><circle cx="19" cy="5" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="5" cy="19" r="2" /><circle cx="19" cy="19" r="2" /></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20v-7M12 20V4M19 20V10" /></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><path d="M5 7h9a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM16 11l5-3v8l-5-3" /></symbol>
+      <symbol id="i-delete" viewBox="0 0 24 24"><path d="M9 6h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-6-6zM12 10l4 4M16 10l-4 4" /></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10zM16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11" /></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.500v13l10.500-6.500z" /></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" /></symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24"><path d="M7 7h10v10H7z" /></symbol>
+      <symbol id="i-prefs" viewBox="0 0 24 24"><path d="M4 8h8M18 8h2M4 16h2M12 16h8" /><circle cx="15" cy="8" r="2.600" /><circle cx="9" cy="16" r="2.600" /></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a5.500 5.500 0 0 1 0 11H9" /></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><path d="M10 9h8a1.500 1.500 0 0 1 1.500 1.500v8A1.500 1.500 0 0 1 18 20h-8a1.500 1.500 0 0 1-1.500-1.500v-8A1.500 1.500 0 0 1 10 9zM5.500 15A1.500 1.500 0 0 1 4 13.500v-8A1.500 1.500 0 0 1 5.500 4h8A1.500 1.500 0 0 1 15 5.500" /></symbol>
+      <symbol id="i-space" viewBox="0 0 24 24"><path d="M5 11v4h14v-4" /></symbol>
+      <symbol id="i-clear" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.500h4V7M7 7l.8 12h8.400L17 7" /></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="M11 6l-6 6 6 6M5 12h14" /></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="M13 6l6 6-6 6M19 12H5" /></symbol>
+      <symbol id="i-turn" viewBox="0 0 24 24"><path d="M4.500 12a7.500 7.500 0 1 0 2.500-5.600M4 4v4h4" /></symbol>
+    </svg>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

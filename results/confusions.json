@@ -1,0 +1,263 @@
+{
+ "ain": [
+  {
+   "seen_as": "ghain",
+   "share": 0.035
+  },
+  {
+   "seen_as": "al",
+   "share": 0.018
+  }
+ ],
+ "al": [
+  {
+   "seen_as": "fa",
+   "share": 0.014
+  },
+  {
+   "seen_as": "gaaf",
+   "share": 0.014
+  }
+ ],
+ "aleff": [
+  {
+   "seen_as": "ain",
+   "share": 0.047
+  },
+  {
+   "seen_as": "waw",
+   "share": 0.047
+  }
+ ],
+ "bb": [
+  {
+   "seen_as": "aleff",
+   "share": 0.047
+  },
+  {
+   "seen_as": "waw",
+   "share": 0.047
+  }
+ ],
+ "dal": [
+  {
+   "seen_as": "nun",
+   "share": 0.07
+  },
+  {
+   "seen_as": "zay",
+   "share": 0.053
+  }
+ ],
+ "dha": [
+  {
+   "seen_as": "ra",
+   "share": 0.033
+  },
+  {
+   "seen_as": "haa",
+   "share": 0.016
+  }
+ ],
+ "dhad": [
+  {
+   "seen_as": "aleff",
+   "share": 0.016
+  },
+  {
+   "seen_as": "khaa",
+   "share": 0.016
+  }
+ ],
+ "fa": [
+  {
+   "seen_as": "aleff",
+   "share": 0.016
+  },
+  {
+   "seen_as": "gaaf",
+   "share": 0.016
+  }
+ ],
+ "gaaf": [
+  {
+   "seen_as": "fa",
+   "share": 0.073
+  },
+  {
+   "seen_as": "ha",
+   "share": 0.073
+  }
+ ],
+ "ghain": [
+  {
+   "seen_as": "ain",
+   "share": 0.044
+  }
+ ],
+ "ha": [
+  {
+   "seen_as": "gaaf",
+   "share": 0.062
+  },
+  {
+   "seen_as": "bb",
+   "share": 0.031
+  }
+ ],
+ "haa": [
+  {
+   "seen_as": "khaa",
+   "share": 0.017
+  }
+ ],
+ "jeem": [
+  {
+   "seen_as": "ha",
+   "share": 0.033
+  },
+  {
+   "seen_as": "haa",
+   "share": 0.017
+  }
+ ],
+ "kaaf": [
+  {
+   "seen_as": "seen",
+   "share": 0.03
+  }
+ ],
+ "khaa": [],
+ "la": [
+  {
+   "seen_as": "meem",
+   "share": 0.044
+  },
+  {
+   "seen_as": "thaa",
+   "share": 0.015
+  }
+ ],
+ "laam": [
+  {
+   "seen_as": "ya",
+   "share": 0.062
+  },
+  {
+   "seen_as": "yaa",
+   "share": 0.015
+  }
+ ],
+ "meem": [
+  {
+   "seen_as": "bb",
+   "share": 0.03
+  },
+  {
+   "seen_as": "saad",
+   "share": 0.03
+  }
+ ],
+ "nun": [
+  {
+   "seen_as": "aleff",
+   "share": 0.016
+  },
+  {
+   "seen_as": "dal",
+   "share": 0.016
+  }
+ ],
+ "ra": [
+  {
+   "seen_as": "bb",
+   "share": 0.031
+  }
+ ],
+ "saad": [],
+ "seen": [
+  {
+   "seen_as": "kaaf",
+   "share": 0.014
+  }
+ ],
+ "sheen": [],
+ "ta": [
+  {
+   "seen_as": "zay",
+   "share": 0.029
+  },
+  {
+   "seen_as": "ha",
+   "share": 0.015
+  }
+ ],
+ "taa": [
+  {
+   "seen_as": "dha",
+   "share": 0.029
+  },
+  {
+   "seen_as": "ra",
+   "share": 0.014
+  }
+ ],
+ "thaa": [
+  {
+   "seen_as": "aleff",
+   "share": 0.014
+  },
+  {
+   "seen_as": "kaaf",
+   "share": 0.014
+  }
+ ],
+ "thal": [
+  {
+   "seen_as": "dal",
+   "share": 0.015
+  }
+ ],
+ "toot": [
+  {
+   "seen_as": "bb",
+   "share": 0.016
+  }
+ ],
+ "waw": [
+  {
+   "seen_as": "fa",
+   "share": 0.034
+  },
+  {
+   "seen_as": "dal",
+   "share": 0.017
+  }
+ ],
+ "ya": [
+  {
+   "seen_as": "ain",
+   "share": 0.046
+  },
+  {
+   "seen_as": "aleff",
+   "share": 0.015
+  }
+ ],
+ "yaa": [
+  {
+   "seen_as": "thaa",
+   "share": 0.087
+  }
+ ],
+ "zay": [
+  {
+   "seen_as": "ta",
+   "share": 0.046
+  },
+  {
+   "seen_as": "aleff",
+   "share": 0.031
+  }
+ ]
+}
