@@ -59,7 +59,7 @@ export function deep(stage: Stage): Screen {
   }, { icon: "pause" });
   speed.setAttribute("aria-pressed", "false");
   const camera = button("Use my camera", () => {
-    if (stage.state === "live") parade(stage, () => (slow ? 9000 : 3600));
+    if (stage.filming) parade(stage, () => (slow ? 9000 : 3600));
     else void stage.start();
   }, { go: true, icon: "camera" });
 
@@ -70,7 +70,7 @@ export function deep(stage: Stage): Screen {
   };
   stage.onState = () => {
     const s = stage.state;
-    camera.lastChild!.textContent = s === "live" ? "Back to the example" : "Use my camera";
+    camera.lastChild!.textContent = stage.filming ? "Back to the example" : "Use my camera";
     if (["refused", "missing", "busy", "unsupported", "failed"].includes(s)) {
       toast(stage.el.querySelector("h2")?.textContent ?? "The camera did not start.");
       // Later, so the panel has finished changing its state.

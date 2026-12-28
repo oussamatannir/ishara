@@ -304,7 +304,7 @@ button.tile:active { scale: 0.94; }
 .deep { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 12px; }
 .net canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: crosshair; }
 .stage.mini { position: absolute; left: 14px; top: 14px; width: 172px; height: 129px; border-radius: 18px; pointer-events: none; }
-.stage.mini:not([data-state="live"]) { visibility: hidden; }
+.stage.mini:not([data-state="live"], [data-state="warming"]) { visibility: hidden; }
 .stage.mini .btn, .stage.mini .pill { display: none; }
 .caption { font: 550 16px/1.35 var(--body); max-width: 56ch; min-height: 44px; display: flex; align-items: center; }
 .learned { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }

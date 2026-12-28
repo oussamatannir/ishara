@@ -28,11 +28,11 @@ export function live(stage: Stage): Screen {
 
   stage.looks = true;
   const camera = button("Use my camera", () => {
-    if (stage.state === "live") parade(stage, () => 3600);
+    if (stage.filming) parade(stage, () => 3600);
     else void stage.start();
   }, { go: true, icon: "camera" });
   stage.onState = () => {
-    camera.lastChild!.textContent = stage.state === "live" ? "Back to the example" : "Use my camera";
+    camera.lastChild!.textContent = stage.filming ? "Back to the example" : "Use my camera";
   };
   stage.onFrame = ({ at, hand }) => {
     if (!hand) return;

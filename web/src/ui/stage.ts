@@ -1,6 +1,6 @@
 /** The camera panel. The same one is used on every screen that reads signs. */
 import { alphabet } from "../core/alphabet";
-import { best, CameraError, Engine, loadNetwork, type CameraProblem, type Frame } from "../core/engine";
+import { best, CameraError, Engine, loaded, loadNetwork, type CameraProblem, type Frame } from "../core/engine";
 import { settings } from "../core/settings";
 import { Swipe } from "../core/swipe";
 import { button, h, icon } from "./dom";
@@ -18,7 +18,8 @@ const PROBLEM: Record<CameraProblem, [string, string]> = {
   failed: ["The hand reader didn't load", "Check your connection and try again."],
 };
 
-type State = "off" | "loading" | "live" | "example" | CameraProblem;
+/** "warming": the camera picture is there, the hand reader is still loading. */
+type State = "off" | "loading" | "warming" | "live" | "example" | CameraProblem;
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const colour = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -52,12 +53,17 @@ export class Stage {
   constructor() {
     this.video.muted = true;
     this.el = h("section", { class: "stage", "aria-label": "Camera" }, this.video, this.canvas, this.pill, this.off, this.cover);
-    this.engine = new Engine(this.video, (f) => this.take(f));
+    this.engine = new Engine(this.video, (f) => this.take(f), () => this.set("failed"));
     this.set("off");
   }
 
   get running(): boolean {
-    return this.state === "live" || this.state === "example";
+    return this.filming || this.state === "example";
+  }
+
+  /** The camera is on. */
+  get filming(): boolean {
+    return this.state === "live" || this.state === "warming";
   }
 
   /** Give a new screen a clean panel. */
@@ -78,14 +84,28 @@ export class Stage {
   }
 
   async start(): Promise<void> {
-    this.example++;
+    const run = ++this.example;
     this.set("loading");
     try {
-      await this.engine.startCamera();
-      if (this.engine.live) this.set("live");
+      await this.engine.startCamera(() => {
+        if (run === this.example) this.warm(run);
+      });
+      if (run === this.example && this.engine.live) this.set("live");
     } catch (e) {
-      this.set(e instanceof CameraError ? e.problem : "failed");
+      if (run === this.example) this.set(e instanceof CameraError ? e.problem : "failed");
     }
+  }
+
+  /** Shows the camera at once, with how far the hand reader is. */
+  private warm(run: number): void {
+    this.set("warming");
+    const step = () => {
+      if (run !== this.example || this.state !== "warming") return;
+      const p = Math.round(loaded() * 100);
+      this.said.textContent = p < 100 ? `Loading the hand reader, ${p}%` : "Almost ready";
+      setTimeout(step, 150);
+    };
+    step();
   }
 
   stop(): void {
@@ -256,7 +276,7 @@ export class Stage {
     const on = this.running;
     this.paint = { line: "#ffffff", dot: colour("--press"), ring: colour("--press"), right: colour("--right-fill") };
     this.el.dataset.state = state;
-    this.video.hidden = state !== "live";
+    this.video.hidden = !this.filming;
     this.canvas.hidden = this.pill.hidden = this.off.hidden = !on;
     this.cover.hidden = on;
     this.hold(0);
@@ -273,7 +293,7 @@ export class Stage {
     const example = button("Watch an example", () => void this.startExample(), { icon: "play" });
     const acts = h("div", { class: "acts" }, go, example);
     if (state === "loading")
-      return [h("div", { class: "wait" }), h("p", { role: "status" }, "Getting the hand reader ready. The first time takes a moment.")];
+      return [h("div", { class: "wait" }), h("p", { role: "status" }, "Opening. If your browser asks, allow the camera.")];
     if (state === "off")
       return [h("div", { class: "lens" }, icon("camera")), h("h2", {}, "Your camera checks the sign"), h("p", {}, "The picture is read on this device and never sent anywhere."), acts];
     const [title, text] = PROBLEM[state as CameraProblem];

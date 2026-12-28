@@ -68,5 +68,5 @@ export function toast(text: Child, action?: { label: string; run: () => void }):
   void box.offsetWidth;
   box.classList.add("on");
   clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(hide, 3200);
+  toastTimer = window.setTimeout(hide, action ? 7000 : 3200); // a button needs time to be reached
 }

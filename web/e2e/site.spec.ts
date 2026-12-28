@@ -1,5 +1,8 @@
 import { expect, test as base } from "@playwright/test";
 
+/** Each test starts with an empty browser, so online it waits for the whole 11 MB on whatever connection there is. */
+const READER = { timeout: process.env.SITE ? 200_000 : 60_000 };
+
 /** Every test also fails on a page error, a blocked file, or a request to any other server. */
 const test = base.extend<{ clean: void }>({
   clean: [
@@ -28,6 +31,40 @@ test("the example spells a whole word through the real network", async ({ page }
   await page.getByRole("button", { name: "Watch an example" }).click();
   await expect(page.getByRole("heading", { name: "That is how it goes" })).toBeVisible({ timeout: 45_000 });
   await expect(page.locator('.tile[data-mark="done"]')).toHaveCount(3);
+});
+
+test("the camera picture shows while the hand reader still loads, and Stop turns it off", async ({ page }) => {
+  let go = () => {};
+  const held = new Promise<void>((r) => (go = r));
+  await page.context().route("**/parts/model-*-0.bin", async (r) => {
+    await held;
+    await r.continue();
+  });
+  await page.goto("/#write");
+  await page.getByRole("button", { name: "Turn on camera" }).click();
+  await expect(page.locator(".stage")).toHaveAttribute("data-state", "warming");
+  await expect(page.locator(".stage video")).toBeVisible();
+  await expect(page.locator(".stage .pill")).toContainText("Loading the hand reader");
+  go();
+  await expect(page.locator(".stage")).toHaveAttribute("data-state", "live", READER);
+  await expect(page.locator(".stage .pill")).toContainText("Show one hand");
+  const track = await page.locator(".stage video").evaluateHandle((v: HTMLVideoElement) => (v.srcObject as MediaStream).getTracks()[0]!);
+  await page.getByRole("button", { name: "Stop" }).click();
+  expect(await track.evaluate((t) => t.readyState)).toBe("ended");
+});
+
+test("a lost connection does not start the hand reader over", async ({ page }) => {
+  const asked = new Map<string, number>();
+  await page.context().route("**/parts/*.bin", async (r) => {
+    const url = r.request().url();
+    const n = (asked.get(url) ?? 0) + 1;
+    asked.set(url, n);
+    await (/-3\.bin$/.test(url) && n < 3 ? r.abort() : r.continue());
+  });
+  await page.goto("/#write");
+  await page.getByRole("button", { name: "Turn on camera" }).click();
+  await expect(page.locator(".stage")).toHaveAttribute("data-state", "live", READER);
+  for (const [url, n] of asked) expect(n, url).toBe(/-3\.bin$/.test(url) ? 3 : 1);
 });
 
 test("a blocked camera is explained, and the example still works", async ({ page }) => {

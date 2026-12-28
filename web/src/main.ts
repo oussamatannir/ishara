@@ -1,4 +1,5 @@
 import "./styles.css";
+import { prepare } from "./core/engine";
 import { onChoice } from "./core/settings";
 import { inside } from "./ui/inside";
 import { letters } from "./ui/letters";
@@ -60,3 +61,7 @@ document.addEventListener("visibilitychange", () => {
 });
 show(true);
 void document.fonts.ready.then(slide);
+// Once the page itself is there, the camera's parts load quietly, so the camera opens at once later.
+const quiet = () => setTimeout(prepare, 800);
+if (document.readyState === "complete") quiet();
+else addEventListener("load", quiet, { once: true });

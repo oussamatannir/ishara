@@ -1,8 +1,10 @@
 /** Camera or prepared example -> 21 hand points -> the network's odds for each sign. All of it on this device. */
-import type { HandLandmarker } from "@mediapipe/tasks-vision";
 import { alphabet } from "./alphabet";
+import { download } from "./fetching";
 import { Network, type Trace } from "./network";
 import { normalise } from "./normalise";
+import type { Found } from "./reader";
+import type { Ask, Reply } from "./reader.worker";
 
 export interface Frame {
   at: number;
@@ -31,39 +33,75 @@ export class CameraError extends Error {
 const base = import.meta.env.BASE_URL;
 
 const networks = new Map<string, Promise<Network>>();
-let finder: Promise<HandLandmarker> | null = null;
 
 export function loadNetwork(): Promise<Network> {
   const { file, tensors } = alphabet().network;
   const known = networks.get(file);
   if (known) return known;
-  const loading = (async () => {
-    const answer = await fetch(`${base}model/${file}`);
-    if (!answer.ok) throw new Error("the network file did not load");
-    return new Network(tensors, await answer.arrayBuffer());
-  })();
+  const size = 4 * tensors.reduce((all, t) => all + t.shape.reduce((a, b) => a * b, 1), 0);
+  const loading = download(`${base}model/${file}`, size).then((all) => new Network(tensors, all.buffer));
   networks.set(file, loading);
   loading.catch(() => networks.delete(file));
   return loading;
 }
 
-function loadFinder(): Promise<HandLandmarker> {
-  finder ??= (async () => {
-    const { FilesetResolver, HandLandmarker } = await import("@mediapipe/tasks-vision");
-    const files = await FilesetResolver.forVisionTasks(`${base}vendor`);
-    const options = (delegate: "GPU" | "CPU") => ({
-      baseOptions: { modelAssetPath: `${base}model/hand_landmarker.task`, delegate },
-      runningMode: "VIDEO" as const,
-      numHands: 1,
-    });
-    try {
-      return await HandLandmarker.createFromOptions(files, options("GPU"));
-    } catch {
-      return HandLandmarker.createFromOptions(files, options("CPU"));
-    }
-  })();
-  finder.catch(() => (finder = null));
-  return finder;
+type Finder = (video: HTMLVideoElement) => Promise<Found | null>;
+let finder: Promise<Finder> | null = null;
+/** How much of the hand reader is loaded, from 0 to 1. */
+let share = 0;
+export const loaded = () => share;
+
+/** The hand reader in its own thread. Only one picture is on its way at a time. */
+function inBackground(): Promise<Finder> {
+  return new Promise((ready, failed) => {
+    const worker = new Worker(new URL("./reader.worker.ts", import.meta.url), { type: "module" });
+    let take: (f: Found | null) => void = () => {};
+    let give: (e: Error) => void = failed;
+    const end = (why: string) => {
+      worker.terminate();
+      give(new Error(why));
+    };
+    const ask = (m: Ask, move: Transferable[] = []) => worker.postMessage(m, move);
+    worker.onerror = (e) => end(e.message || "the hand reader could not start");
+    worker.onmessage = ({ data }: MessageEvent<Reply>) => {
+      if ("share" in data) share = Math.max(share, data.share);
+      else if ("found" in data) take(data.found);
+      else if ("failed" in data) end(data.failed);
+      else
+        ready(async (video) => {
+          const picture = await createImageBitmap(video);
+          return new Promise((yes, no) => {
+            [take, give] = [yes, no];
+            ask({ picture }, [picture]);
+          });
+        });
+    };
+    ask({ base: new URL(base, location.href).href });
+  });
+}
+
+/** For browsers that cannot do it in the background. */
+async function onThePage(): Promise<Finder> {
+  const { loadReader } = await import("./reader");
+  const read = await loadReader(new URL(base, location.href).href, (s) => (share = Math.max(share, s)));
+  return async (video) => read(video);
+}
+
+function loadFinder(): Promise<Finder> {
+  if (finder) return finder;
+  const loading = inBackground().catch(onThePage);
+  finder = loading;
+  loading.catch(() => (finder = null));
+  return loading;
+}
+
+/** Loads everything the camera needs before it is asked for, unless the visitor saves data. */
+export function prepare(): void {
+  if ((navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return;
+  // The network first: it is small, and the examples need it too.
+  loadNetwork()
+    .then(loadFinder)
+    .catch(() => {});
 }
 
 /** The best guesses, best first. */
@@ -82,17 +120,22 @@ export class Engine {
   constructor(
     private readonly video: HTMLVideoElement,
     private readonly onFrame: (f: Frame) => void,
+    /** The camera or the hand reader stopped by itself. */
+    private readonly onLost: () => void,
   ) {}
 
   get live(): boolean {
     return this.stream !== null;
   }
 
-  /** Ask for the camera, load everything, then read frames until `stop`. */
-  async startCamera(): Promise<void> {
+  /** Ask for the camera, load everything, then read frames until `stop`. `open` is called as soon as there is a picture. */
+  async startCamera(open: () => void): Promise<void> {
     this.stop();
     const run = this.run;
     if (!navigator.mediaDevices?.getUserMedia) throw new CameraError("unsupported");
+    // Loading goes on while the browser asks for permission.
+    const parts = Promise.all([loadFinder(), loadNetwork()]);
+    parts.catch(() => {});
     let stream: MediaStream;
     try {
       stream = await navigator.mediaDevices.getUserMedia({
@@ -114,15 +157,23 @@ export class Engine {
     if (run !== this.run) return stream.getTracks().forEach((t) => t.stop());
     this.stream = stream;
     this.video.srcObject = stream;
-    let hands: HandLandmarker;
-    let net: Network;
     try {
-      [hands, net] = await Promise.all([loadFinder(), loadNetwork(), this.video.play()]);
-    } catch (e) {
-      if (run === this.run) this.stop();
-      throw e instanceof CameraError ? e : new CameraError("failed");
+      await this.video.play();
+      if (run !== this.run) return;
+      open();
+      const [find, net] = await parts;
+      if (run === this.run)
+        void this.loop(find, net, run).catch(() => {
+          finder = null;
+          if (run !== this.run) return;
+          this.stop();
+          this.onLost();
+        });
+    } catch {
+      if (run !== this.run) return;
+      this.stop();
+      throw new CameraError("failed");
     }
-    if (run === this.run) void this.loop(hands, net, run);
   }
 
   stop(): void {
@@ -132,7 +183,7 @@ export class Engine {
     this.video.srcObject = null;
   }
 
-  private async loop(hands: HandLandmarker, net: Network, run: number): Promise<void> {
+  private async loop(find: Finder, net: Network, run: number): Promise<void> {
     let last = -1;
     while (run === this.run) {
       await new Promise((r) => requestAnimationFrame(r));
@@ -140,14 +191,14 @@ export class Engine {
       if (run !== this.run || v.readyState < 2 || v.currentTime === last) continue;
       last = v.currentTime;
       const at = performance.now();
-      const found = hands.detectForVideo(v, at);
-      const marks = found.landmarks[0];
-      if (!marks) {
+      const found = await find(v);
+      if (run !== this.run) return;
+      if (!found) {
         this.onFrame({ at, hand: null });
         continue;
       }
+      const { marks, left } = found;
       const [w, h] = [v.videoWidth, v.videoHeight];
-      const left = found.handedness[0]?.[0]?.categoryName === "Left";
       const xyz = new Float32Array(marks.flatMap((m) => [m.x * w, m.y * h, m.z * w]));
       const points = normalise(xyz, left);
       this.onFrame({ at, hand: { points, onPicture: marks.map(({ x, y }) => ({ x, y })), left, ...net.run(points, this.watch) } });
