@@ -68,8 +68,24 @@ def extract(folder: Path) -> None:
         SOURCE / "hand.npz", v=((v[used] - ends[0]) / 10).astype("f4"), uv=vt[used_uv].astype("f4"), quads=back.reshape(-1, 4).astype("i2"),
         quads_uv=back_uv.reshape(-1, 4).astype("i2"), weights=w.astype("f4"), joints=((np.array(ends) - ends[0]) / 10).astype("f4"), hinges=np.array(hinges).astype("f4"),
     )
-    skin = Image.open(folder / SKIN).convert("RGB")
-    skin.crop((0, 270, 1200, 2048)).save(SOURCE / "skin.png", optimize=True)
+    skin = Image.open(folder / SKIN).convert("RGB").crop((0, 270, 1200, 2048))
+    only_hand(skin, vt[quads_uv[keep]]).save(SOURCE / "skin.png", optimize=True)
+
+
+def on_skin(uv):
+    """Where the corners of the mesh are on `skin.png`, in pixels."""
+    return np.stack([uv[..., 0] * 2048, (1 - uv[..., 1]) * 2048 - 270], -1)
+
+
+def only_hand(skin, uv):
+    """The skin picture covers a whole body. Only the two pieces used for the hand stay, with some room around them."""
+    px, out = on_skin(uv), Image.new("RGB", skin.size, (218, 172, 143))
+    arm = px[:, :, 0].max(1) < 400
+    for piece in (~arm, arm):
+        q = px[piece].reshape(-1, 2)
+        box = (max(0, int(q[:, 0].min()) - 40), max(0, int(q[:, 1].min()) - 40), min(skin.width, int(q[:, 0].max()) + 40), min(skin.height, int(q[:, 1].max()) + 40))
+        out.paste(skin.crop(box), box[:2])
+    return out
 
 
 def rounder(v, quads, uv):
@@ -118,7 +134,7 @@ def normals(p, quads):
 def skin_pictures(uv):
     """Cut the two hand pieces out of the skin, divide by the average tone, and draw the fine relief. Returns the new uv."""
     photo = np.asarray(Image.open(SOURCE / "skin.png"), float) / 255
-    px = np.stack([uv[..., 0] * 2048, (1 - uv[..., 1]) * 2048 - 270], -1)
+    px = on_skin(uv)
     arm = px[:, :, 0].max(1) < 400
     colour, inside = np.zeros((SIZE, SIZE, 3)), np.zeros((SIZE, SIZE), bool)
     out = np.zeros_like(px)
