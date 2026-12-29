@@ -57,7 +57,7 @@ flowchart TD
   N --> T[Trained network: 4 layers, 379,040 numbers]
   T --> O[Odds for each of the 32 letters]
   O --> H{Same letter held still?}
-  H -- not yet --> C
+  H -- not yet --> W[Look at the next picture]
   H -- yes --> L[The letter counts]
 ```
 
